@@ -259,7 +259,6 @@ addons/TrustSupport/       Installable Ashita v4 addon
   resources/trust_spells.lua  Trust entries of Windower's spell data (new in this port)
   resources/trust_synergy.lua Trust-synergy relationship data
 tests/                     Automated unit, integration, and smoke tests
-.github/workflows/         Release packaging workflow
 ```
 
 Run the automated checks from the repository root:
@@ -293,13 +292,6 @@ Edits to the original files:
 - `core/commands.lua`, `core/ui_performance.lua`: messages say `/tsup`, not `//tsup`
 - `ui/trust_ui.lua`: the roster shows headshots, as the spell icons belong to a
   Windower plugin
-
-### Release packaging
-
-The [`Package TrustSupport release`](.github/workflows/release.yml) workflow
-creates a ZIP containing one top-level `TrustSupport` folder. A manual workflow
-run stores it as a GitHub Actions artifact; publishing a GitHub release also
-attaches the ZIP directly to that release.
 
 </details>
 
