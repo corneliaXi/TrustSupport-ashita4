@@ -48,10 +48,10 @@ jobs:
           $source = Get-Content -Raw -LiteralPath $addonPath
           $matches = [regex]::Matches(
               $source,
-              "(?m)^_addon\.version\s*=\s*'(?<version>[^']+)'\s*$"
+              "(?m)^addon\.version\s*=\s*'(?<version>[^']+)'\s*$"
           )
           if ($matches.Count -ne 1) {
-              throw "Expected exactly one _addon.version assignment in $addonPath."
+              throw "Expected exactly one addon.version assignment in $addonPath."
           }
 
           $current = $matches[0].Groups['version'].Value
@@ -90,6 +90,7 @@ jobs:
           $tests = @(
               'tests/run.lua',
               'tests/bootstrap_smoke.lua',
+              'tests/ashita_platform.lua',
               'tests/presets.lua',
               'tests/settings_store.lua',
               'tests/ui_smoke.lua',
@@ -112,11 +113,11 @@ jobs:
 
           $addonPath = 'addons/TrustSupport/TrustSupport.lua'
           $source = Get-Content -Raw -LiteralPath $addonPath
-          $pattern = "(?m)^_addon\.version\s*=\s*'[^']+'\s*$"
+          $pattern = "(?m)^addon\.version\s*=\s*'[^']+'\s*$"
           $updated = [regex]::Replace(
               $source,
               $pattern,
-              "_addon.version = '$env:RELEASE_VERSION'"
+              "addon.version = '$env:RELEASE_VERSION'"
           )
           if ($updated -eq $source) {
               throw 'The addon version was not changed.'

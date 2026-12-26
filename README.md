@@ -1,9 +1,12 @@
-# TrustSupport
+# TrustSupport for Ashita v4
 
 <img width="2114" height="1627" alt="trust-banner_1_1_0" src="https://github.com/user-attachments/assets/2d680d0b-c635-495c-ac7a-aa7406110c45" />
 
-TrustSupport is a visual Windower 4 addon for assembling, saving, and summoning
-Final Fantasy XI Trust parties. 
+TrustSupport is a visual addon for assembling, saving, and summoning Final
+Fantasy XI Trust parties. This is an **Ashita v4** port of
+[MogSafe/TrustSupport](https://github.com/MogSafe/TrustSupport) 1.2.0, which is for
+Windower 4. The design, interface, artwork, and Trust data are the original's.
+
 Features: 
 
 - browse learned Trusts by role, status, name, or affiliation
@@ -14,22 +17,24 @@ Features:
 - information on trust synergies
 
 
-Maintainer: [MogSafe](https://github.com/MogSafe)
+Original author: [MogSafe](https://github.com/MogSafe). Please report problems with
+this port here, not to the original project.
 
 ## Installation
 
 ### Release ZIP
 
 Download the ZIP attached to the latest GitHub release. Extract its
-`TrustSupport` folder into Windower's `addons` directory:
+`TrustSupport` folder into Ashita's `addons` directory:
 
 ```text
-Windower/
+Ashita/
 `-- addons/
     `-- TrustSupport/
         |-- TrustSupport.lua
         |-- assets/
         |-- core/
+        |-- platform/
         |-- resources/
         `-- ui/
 ```
@@ -37,25 +42,17 @@ Windower/
 Load the addon in game:
 
 ```text
-//lua load TrustSupport
+/addon load TrustSupport
 ```
 
-To load it automatically, add this line to `Windower/scripts/init.txt` or your
-profile's startup commands:
-
-```text
-lua load TrustSupport
-```
+To load it automatically, add the same line to the script your Ashita profile runs
+at startup (`Ashita/scripts/default.txt` unless you changed it).
 
 <details>
 <summary><h3>Installing from Git</h3></summary>
 
-Clone the repository, then copy or link `addons/TrustSupport` into Windower's
-`addons` directory:
-
-```powershell
-git clone https://github.com/MogSafe/TrustSupport.git
-```
+Clone this repository, then copy or link `addons/TrustSupport` into Ashita's
+`addons` directory.
 
 The repository also contains tests and development documentation. Users need
 only the `addons/TrustSupport` folder.
@@ -67,7 +64,7 @@ only the `addons/TrustSupport` folder.
 Open the interface from the launcher icon or with:
 
 ```text
-//tsup
+/tsup
 ```
 
 <img width="960" height="540" alt="Trust_launcher_github" src="https://github.com/user-attachments/assets/13f262fb-c176-4c92-8f82-3773db334f8c" />
@@ -167,51 +164,51 @@ Active synergies are indicated when a Trust's synergy icon pulses.
 
 *Note: you generally shouldn't need these commands. This addon is designed to be fully interactable through the UI.*
 
-This addon registers `//trustsupport` and `//tsup`. Use `//tsup` as the short
-command; `//trustsupport` is the full alias.
+This addon registers `/trustsupport` and `/tsup`. Use `/tsup` as the short
+command; `/trustsupport` is the full alias.
 
 Common commands:
 
 ```text
-//tsup                              Toggle the TrustSupport window
-//tsup open|close                   Explicitly show or hide the window
-//tsup scale <0.55-1.25>            Scale the current expanded or compact UI
-//tsup resetui                      Restore the default UI position
-//tsup icon on|off                  Show or hide the launcher icon
-//tsup status                       Report capacity, active Trusts, and changes
-//tsup summon                       Apply queued dismissals and summons
-//tsup cancel                       Stop the active party-change queue
+/tsup                              Toggle the TrustSupport window
+/tsup open|close                   Explicitly show or hide the window
+/tsup scale <0.55-1.25>            Scale the current expanded or compact UI
+/tsup resetui                      Restore the default UI position
+/tsup icon on|off                  Show or hide the launcher icon
+/tsup status                       Report capacity, active Trusts, and changes
+/tsup summon                       Apply queued dismissals and summons
+/tsup cancel                       Stop the active party-change queue
 ```
 
 <details>
 <summary><h3>All commands</h3></summary>
 
 ```text
-//tsup search <name>                Filter the visible Trust roster
-//tsup list [ready|cooldown|party|selected|all] [page]
-//tsup select <name>                Add a ready Trust to the pending order
-//tsup remove <name>                Remove a pending Trust
-//tsup dismiss <name|all>           Queue active Trusts for dismissal
-//tsup keep <name>                  Undo a queued dismissal
-//tsup clear                        Clear all pending party changes
-//tsup diag                         Report underlying state-source health
+/tsup search <name>                Filter the visible Trust roster
+/tsup list [ready|cooldown|party|selected|all] [page]
+/tsup select <name>                Add a ready Trust to the pending order
+/tsup remove <name>                Remove a pending Trust
+/tsup dismiss <name|all>           Queue active Trusts for dismissal
+/tsup keep <name>                  Undo a queued dismissal
+/tsup clear                        Clear all pending party changes
+/tsup diag                         Report underlying state-source health
 
-//tsup preset select <1-5>
-//tsup preset save [1-5]
-//tsup preset load [1-5]
-//tsup preset clear [1-5]
-//tsup preset list
+/tsup preset select <1-5>
+/tsup preset save [1-5]
+/tsup preset load [1-5]
+/tsup preset clear [1-5]
+/tsup preset list
 
-//tsup dialogue off|occasional|always   Compatibility setting; bubbles disabled
+/tsup dialogue off|occasional|always   Compatibility setting; bubbles disabled
 ```
 
 The command-only workflow is fully supported:
 
 ```text
-//tsup select Rahal
-//tsup select Mihli Aliapoh
-//tsup status
-//tsup summon
+/tsup select Rahal
+/tsup select Mihli Aliapoh
+/tsup status
+/tsup summon
 ```
 
 </details>
@@ -221,13 +218,18 @@ The command-only workflow is fully supported:
 <details>
 <summary><h2>Local data and diagnostics</h2></summary>
 
-Presets, interface positions, separate expanded/compact
-scales, and other preferences are stored through Windower's configuration system.
+Presets, interface positions, separate expanded/compact scales, and other
+preferences are stored per character, outside the addon's folder, so replacing the
+addon keeps them:
+
+```text
+Ashita/config/addons/TrustSupport/data/characters/
+```
 
 Queue diagnostics for the current addon session are written to:
 
 ```text
-addons/TrustSupport/data/queue.log
+Ashita/config/addons/TrustSupport/data/queue.log
 ```
 
 The log records transitions, summon attempts, deadlines, player coordinates,
@@ -244,15 +246,17 @@ before reloading the addon so the stalled session can be examined.
   for cooldown or capacity information.
 - If summoning stops after movement or an action lock, remain stationary and
   apply the remaining selection again.
-- If the UI position or scale becomes unusable, run `//tsup resetui`.
-- For state-source details, run `//tsup diag`.
+- If the UI position or scale becomes unusable, run `/tsup resetui`.
+- For state-source details, run `/tsup diag`.
 - For queue failures, preserve `data/queue.log` before reloading.
 
 <details>
 <summary><h2>Development</h2></summary>
 
 ```text
-addons/TrustSupport/       Installable Windower addon
+addons/TrustSupport/       Installable Ashita v4 addon
+  platform/                Windower's addon API on top of Ashita (new in this port)
+  resources/trust_spells.lua  Trust entries of Windower's spell data (new in this port)
   resources/trust_synergy.lua Trust-synergy relationship data
 tests/                     Automated unit, integration, and smoke tests
 .github/workflows/         Release packaging workflow
@@ -268,9 +272,27 @@ lua tests/preset_integration.lua
 lua tests/summon_queue.lua
 lua tests/change_queue.lua
 lua tests/bootstrap_smoke.lua
+lua tests/ashita_platform.lua
 lua tests/ui_smoke.lua
-lua tests/audit_resources.lua <path-to-Windower/res/spells.lua>
+lua tests/audit_resources.lua addons/TrustSupport/resources/trust_spells.lua
 ```
+
+### How the port works
+
+`core/`, `ui/`, `resources/`, and `assets/` are the original addon. It only touches the
+game through Windower's API, and `platform/` provides the part of it that is used:
+
+- `windower.lua`: globals, modules, and events
+- `game.lua`: player, party, spells, recasts, and key items
+- `packets.lua`: the action (0x028) and action message (0x029) packets
+- `canvas.lua`, `d3d_backend.lua`, `text_raster.lua`: images and texts, drawn through ImGui
+
+Edits to the original files:
+
+- `TrustSupport.lua`: addon header, loading `platform/`, and the data folder
+- `core/commands.lua`, `core/ui_performance.lua`: messages say `/tsup`, not `//tsup`
+- `ui/trust_ui.lua`: the roster shows headshots, as the spell icons belong to a
+  Windower plugin
 
 ### Release packaging
 
@@ -290,7 +312,7 @@ Third-party and asset notices are documented in
 
 ## Acknowledgements
 
-TrustSupport is maintained and authored by
+TrustSupport was created by
 [MogSafe](https://github.com/MogSafe). It is inspired by Final Fantasy XIV's Duty Support
 system and party selection interfaces. Affiliation flag images were
 sourced from [FuzzyRen](https://vgen.co/fuzzyren). Final Fantasy XI names,

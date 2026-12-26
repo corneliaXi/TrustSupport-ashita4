@@ -46,7 +46,7 @@ function Performance:handle(ui, value)
         self:trace(report)
         self.message(report)
     else
-        self.message('Usage: //tsup perf <on|off|report>')
+        self.message('Usage: /tsup perf <on|off|report>')
     end
 end
 

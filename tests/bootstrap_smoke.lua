@@ -80,8 +80,15 @@ package.preload.resources = function()
     }
 end
 
-_addon = {}
+-- This test covers TrustSupport.lua alone, on the `windower` stub below;
+-- tests/ashita_platform.lua covers the real platform layer.
+local platform_options = nil
+package.preload['platform/windower'] = function()
+    return {install=function(options) platform_options = options end}
+end
+addon = {path='./addons/TrustSupport/'}
 windower = {
+    data_path = './',
     add_to_chat = function(_, line)
         output[#output + 1] = line
     end,
@@ -124,11 +131,11 @@ assert(ui_options and ui_options.trust_synergy,
     'bootstrap must pass Trust synergy data to the UI constructor')
 assert(#ui_options.trust_synergy.groups == 27,
     'bootstrap must pass the loaded Trust synergy groups')
-assert(_addon.name == 'TrustSupport')
-assert(_addon.author == 'MogSafe')
-assert(#_addon.commands == 2)
-assert(_addon.commands[1] == 'trustsupport')
-assert(_addon.commands[2] == 'tsup')
+assert(addon.name == 'TrustSupport')
+assert(addon.author == 'MogSafe')
+assert(#platform_options.commands == 2)
+assert(platform_options.commands[1] == 'trustsupport')
+assert(platform_options.commands[2] == 'tsup')
 assert(settings.icon == true)
 assert(settings.summon.max_attempts == 2)
 assert(settings.summon.next_cast_delay == 0.5)

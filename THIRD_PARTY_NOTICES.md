@@ -25,3 +25,7 @@ under the SIL Open Font License, Version 1.1. The complete license is included
 at `addons/TrustSupport/assets/fonts/OFL-Michroma.txt`.
 
 FINAL FANTASY XI © 2002 - 2020 SQUARE ENIX CO., LTD. All Rights Reserved.
+
+The Trust data in `addons/TrustSupport/resources/trust_spells.lua` is taken from
+Windower's Resources project (https://github.com/Windower/Resources), copyright the
+Windower Team. Its license is reproduced at the end of that file.

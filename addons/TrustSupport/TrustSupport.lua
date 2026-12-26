@@ -1,7 +1,15 @@
-_addon.name = 'TrustSupport'
-_addon.author = 'MogSafe'
-_addon.version = '1.2.0'
-_addon.commands = {'trustsupport', 'tsup'}
+addon.name = 'TrustSupport'
+addon.author = 'MogSafe'
+addon.version = '1.2.0'
+addon.desc = 'Visual Trust party selection, presets and summoning. Ashita v4 port.'
+addon.link = 'https://github.com/corneliaXi/TrustSupport-ashita4'
+
+-- Provides the `windower` API used below and in core/ and ui/.
+require('platform/windower').install({
+    name = addon.name,
+    addon_path = addon.path,
+    commands = {'trustsupport', 'tsup'},
+})
 
 local settings_store = require('core/settings_store')
 local resources = require('resources')
@@ -13,14 +21,10 @@ local command_adapter = require('core/commands')
 local change_queue = require('core/change_queue')
 local preset_engine = require('core/presets')
 local trust_ui = require('ui/trust_ui')
-local socket_ok, socket = pcall(require, 'socket')
-local wall_clock = socket_ok and socket and socket.gettime or os.clock
+local wall_clock = os.clock
 
-local addon_path = tostring(windower.addon_path or '')
-if addon_path ~= '' and not addon_path:match('[\\/]$') then
-    addon_path = addon_path .. '/'
-end
-local queue_log_path = addon_path .. 'data/queue.log'
+local data_path = windower.data_path
+local queue_log_path = data_path .. 'data/queue.log'
 local queue_log_started = false
 
 local function queue_trace(event, detail)
@@ -31,7 +35,7 @@ local function queue_trace(event, detail)
     end
     if not queue_log_started then
         file:write(('# TrustSupport queue diagnostics %s version=%s\n'):format(
-            os.date('%Y-%m-%d %H:%M:%S'), _addon.version))
+            os.date('%Y-%m-%d %H:%M:%S'), addon.version))
         queue_log_started = true
     end
     file:write(('%s wall=%.3f %-28s %s\n'):format(
@@ -73,7 +77,7 @@ local defaults = {
 }
 
 local repository = settings_store.new({defaults=defaults,
-    fs=settings_store.filesystem(addon_path, windower)})
+    fs=settings_store.filesystem(data_path, windower)})
 local settings, queue, commands, save_current
 local generation, active_identity, failed_identity = 0, nil, nil
 local session_allowed = true
@@ -271,7 +275,7 @@ windower.register_event('addon command', function(...)
         if value and set_dialogue_mode(value) then
             message(('Summon dialogue set to %s.'):format(settings.dialogue.mode))
         elseif value then
-            message('Usage: //tsup dialogue <off|occasional|always>')
+            message('Usage: /tsup dialogue <off|occasional|always>')
         else
             local mode = settings.dialogue and settings.dialogue.mode or 'always'
             message(('Summon dialogue is %s.'):format(mode))
@@ -300,7 +304,7 @@ windower.register_event('addon command', function(...)
         elseif command == 'scale' then
             local scale = tonumber(args[2])
             if not scale then
-                message('Usage: //tsup scale <0.55-1.25>')
+                message('Usage: /tsup scale <0.55-1.25>')
             else
                 ui:set_scale(scale)
                 message(('UI scale set to %.2f.'):format(ui.scale))
@@ -324,8 +328,8 @@ windower.register_event('load', function()
         snapshot.active_trusts,
         snapshot.pending
     ))
-    message(ui and 'Click the launcher or use //tsup to open party selection.'
-        or 'Use //tsup status or //tsup help for commands.')
+    message(ui and 'Click the launcher or use /tsup to open party selection.'
+        or 'Use /tsup status or /tsup help for commands.')
 end)
 
 windower.register_event('login', function()

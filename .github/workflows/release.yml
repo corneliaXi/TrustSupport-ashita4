@@ -32,10 +32,10 @@ jobs:
           $source = Get-Content -Raw -LiteralPath 'addons/TrustSupport/TrustSupport.lua'
           $matches = [regex]::Matches(
               $source,
-              "(?m)^_addon\.version\s*=\s*'(?<version>[^']+)'\s*$"
+              "(?m)^addon\.version\s*=\s*'(?<version>[^']+)'\s*$"
           )
           if ($matches.Count -ne 1) {
-              throw 'Expected exactly one _addon.version assignment.'
+              throw 'Expected exactly one addon.version assignment.'
           }
 
           $expectedTag = 'v' + $matches[0].Groups['version'].Value
@@ -59,7 +59,7 @@ jobs:
           $archive = "build/TrustSupport-$label.zip"
 
           # Include only committed runtime files. The top-level TrustSupport
-          # directory can be extracted directly into Windower/addons.
+          # directory can be extracted directly into Ashita/addons.
           git archive `
               --format=zip `
               --output=$archive `

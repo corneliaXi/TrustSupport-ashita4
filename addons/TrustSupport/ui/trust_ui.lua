@@ -2630,14 +2630,20 @@ function UI:_build_icon_representatives()
 end
 
 function UI:_icon_path(entry)
-    if not entry or self.spell_icon_path == '' then
+    if not entry then
         return nil
+    end
+    if self.spell_icon_path == '' then
+        return self:_compact_headshot_path(entry)
     end
     local exact = self.spell_icon_path .. ('%05d.png'):format(entry.id)
     if entry.id ~= 945 and self:_exists(exact) then
         return exact
     end
-    return entry.icon_id and self.icon_representatives[entry.icon_id] or nil
+    -- Ashita has no counterpart of Windower's spell icon files; the bundled
+    -- headshots take their place in the roster.
+    return entry.icon_id and self.icon_representatives[entry.icon_id]
+        or self:_compact_headshot_path(entry)
 end
 
 function UI:_card_path(entry)
